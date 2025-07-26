@@ -30,12 +30,10 @@
         </div>
     </navbar>
 
-    <main class="flex justify-center py-4 bg-base-300 min-h-screen">
-
-        <div class="basis-7/12">
+    <main class="flex justify-center py-4 bg-sky-100 min-h-screen">
+        <div class="basis-11/12 md:basis-7/12">
             @yield('main-section')
         </div>
-
     </main>
 
 </body>
