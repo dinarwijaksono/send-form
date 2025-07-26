@@ -1,7 +1,7 @@
 @extends('layout.main')
 
 @section('main-section')
-    <section class="bg-base-100 rounded-md border border-slate-200 shadow p-4 mb-4">
+    <section class="bg-base-100 rounded-md shadow p-4 mb-4">
         <div class="mb-4 flex justify-end">
             <ul class="menu menu-horizontal rounded-box gap-1">
                 <li><button class="btn btn-sm btn-soft btn-success">Pratinjau</button></li>
@@ -12,12 +12,12 @@
         </div>
 
         <div role="tablist" class="tabs tabs-border tabs-sm justify-center">
-            <a role="tab" class="tab tab-active">Pertanyaan</a>
-            <a role="tab" class="tab">Jawaban</a>
+            <a href="/form/question/code-001" role="tab" class="tab tab-active">Pertanyaan</a>
+            <a href="/form/answer/code-001" role="tab" class="tab">Jawaban</a>
         </div>
     </section>
 
-    <section class="bg-base-100 rounded-md border border-slate-200 shadow p-4 mb-4">
+    <section class="bg-base-100 rounded-md border-b-4 border-success shadow p-4 mb-4">
 
         <div class="mb-3">
             <input type="text" value="Judul Formulir"
@@ -32,7 +32,7 @@
 
     </section>
 
-    <section class="bg-base-100 rounded-md border border-slate-200 shadow p-4 mb-4">
+    <section class="bg-base-100 rounded-md shadow p-4 mb-4">
 
         <div class="flex gap-2">
             <div class="basis-8/12">
@@ -64,7 +64,7 @@
 
     </section>
 
-    <section class="fixed right-3 top-60 bg-base-100 rounded-md border border-slate-200 shadow p-4 mb-4">
+    <section class="fixed right-3 top-60 bg-base-100 rounded-md shadow p-4 mb-4">
         <ul class="menu rounded-box">
             <li class="mb-1"><a href="/" class="btn btn-sm btn-success btn-soft">Home</a></li>
             <li class="mb-1"><button class="btn btn-sm btn-success btn-soft">Buat Pertanyaan</button></li>
