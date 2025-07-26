@@ -1,0 +1,76 @@
+@startuml
+' Visual settings
+skinparam linetype ortho
+skinparam roundcorner 15
+skinparam shadowing false
+
+entity users {
+  * id : UUID
+  --
+  name : string
+  email : string
+  password : string
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity forms {
+  * id : UUID
+  --
+  user_id : UUID
+  title : string
+  description : text
+  is_public : boolean
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity questions {
+  * id : UUID
+  --
+  form_id : UUID
+  text : text
+  type : QuestionType
+  is_required : boolean
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity choices {
+  * id : UUID
+  --
+  question_id : UUID
+  choice_text : string
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity responses {
+  * id : UUID
+  --
+  form_id : UUID
+  submitted_at : datetime
+  respondent_ip : string
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity answers {
+  * id : UUID
+  --
+  response_id : UUID
+  question_id : UUID
+  answer_text : text
+  created_at : datetime
+  updated_at : datetime
+}
+
+' RELATIONS
+users ||--o{ forms : owns
+forms ||--o{ questions : contains
+questions ||--o{ choices : has
+forms ||--o{ responses : receives
+responses ||--o{ answers : includes
+questions ||--o{ answers : answered_by
+
+@enduml
