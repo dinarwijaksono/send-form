@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('questions', function (Blueprint $table) {
             $table->id();
-            $table->text('text');
+            $table->string('code', 20);
+            $table->string('text', 100);
             $table->enum('type', ['text', 'multiple_choice', 'checkbox', 'dropdown']);
             $table->boolean('is_required')->default(false);
             $table->timestamps();
