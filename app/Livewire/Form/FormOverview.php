@@ -7,6 +7,20 @@ use Livewire\Component;
 
 class FormOverview extends Component
 {
+    public $forms;
+
+    protected FormService $formService;
+
+    public function boot(FormService $formService)
+    {
+        $this->formService = $formService;
+    }
+
+    public function mount()
+    {
+        $this->forms = $this->formService->getAllFormForUser();
+    }
+
     public function createForm(FormService $formService)
     {
         $form = $formService->createForm();

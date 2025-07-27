@@ -4,6 +4,7 @@ namespace Tests\Feature\Livewire\Form;
 
 use App\Livewire\Form\FormOverview;
 use App\Models\Form;
+use Database\Seeders\CreateFormSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Livewire\Livewire;
@@ -31,5 +32,16 @@ class FormOverviewTest extends TestCase
         $form = Form::first();
 
         $response->assertRedirect("/form/question/$form->code");
+    }
+
+
+    public function test_render_with_form_exist()
+    {
+        $this->seed(CreateFormSeeder::class);
+        $this->seed(CreateFormSeeder::class);
+        $this->seed(CreateFormSeeder::class);
+
+        Livewire::test(FormOverview::class)
+            ->assertStatus(200);
     }
 }

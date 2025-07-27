@@ -4,14 +4,14 @@
             formulir</button>
     </section>
 
-    @for ($i = 0; $i < 10; $i++)
+    @foreach ($forms as $form)
         <section class="bg-base-100 rounded border border-slate-200 shadow p-4 mb-4">
-            <h1 class="font-semibold">Judul form</h1>
+            <h1 class="font-semibold">{{ $form->title }}</h1>
 
             <div class="flex justify-end gap-2">
-                <a href="/form/question" class="btn btn-sm btn-success btn-soft">Edit</a>
-                <a href="/form/answer" class="btn btn-sm btn-success btn-soft">Lihat jawaban</a>
+                <a href="/form/question/{{ $form->code }}" class="btn btn-sm btn-success btn-soft">Edit</a>
+                <a href="/form/answer/{{ $form->code }}" class="btn btn-sm btn-success btn-soft">Lihat jawaban</a>
             </div>
         </section>
-    @endfor
+    @endforeach
 </div>

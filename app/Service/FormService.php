@@ -24,4 +24,13 @@ class FormService
 
         return $form;
     }
+
+    public function getAllFormForUser()
+    {
+        $forms = Form::latest()->get();
+
+        Log::info('get all form success');
+
+        return $forms;
+    }
 }
