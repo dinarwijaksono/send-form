@@ -80,4 +80,22 @@ class FormServiceTest extends TestCase
 
         $this->assertNull($response);
     }
+
+    public function test_delete_form_success()
+    {
+        $this->seed(CreateFormSeeder::class);
+
+        $form = Form::first();
+        $response = $this->formService->deleteForm($form->code);
+
+        $this->assertTrue($response);
+        $this->assertNull(Form::where('code', $form->code)->first());
+    }
+
+    public function test_delete_form_not_found()
+    {
+        $response = $this->formService->deleteForm('nonexistent-code');
+
+        $this->assertFalse($response);
+    }
 }

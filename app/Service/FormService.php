@@ -74,4 +74,24 @@ class FormService
 
         return $form;
     }
+
+    public function deleteForm(string $code)
+    {
+        $form = Form::where('code', $code)->first();
+
+        if (!$form) {
+            Log::warning('form not found for deletion', [
+                'code' => $code
+            ]);
+            return false;
+        }
+
+        $form->delete();
+
+        Log::info('form deleted successfully', [
+            'code' => $code
+        ]);
+
+        return true;
+    }
 }
