@@ -28,6 +28,13 @@ class FormHeaderActionTest extends TestCase
             ->assertStatus(200);
     }
 
+    public function test_can_show_confirm_delete_modal()
+    {
+        Livewire::test(FormHeaderAction::class, ['code' => $this->form->code])
+            ->call('doShowConfirmDelete')
+            ->assertDispatched('open-confirm-delete-form', code: $this->form->code);
+    }
+
     public function test_can_delete_form()
     {
         Livewire::test(FormHeaderAction::class, ['code' => $this->form->code])

@@ -4,7 +4,7 @@
             <li><button class="btn btn-sm btn-soft btn-success">Pratinjau</button></li>
             <li><button class="btn btn-sm btn-soft btn-success">Copy link response</button></li>
             <li><button class="btn btn-sm btn-soft btn-success">Publish</button></li>
-            <li><button type="button" wire:click="doDelete('{{ $code }}')"
+            <li><button type="button" wire:click="doShowConfirmDelete('{{ $code }}')"
                     class="btn btn-sm btn-soft btn-error">Hapus form</button></li>
         </ul>
     </div>
@@ -13,4 +13,24 @@
         <a href="/form/question/{{ $code }}" role="tab" @class(['tab', 'tab-active' => $path == 'question'])>Pertanyaan</a>
         <a href="/form/answer/{{ $code }}" role="tab" @class(['tab', 'tab-active' => $path == 'answer'])>Jawaban</a>
     </div>
+
+    <script src="/sweetalert/sweetalert.js"></script>
+    <script>
+        window.addEventListener('open-confirm-delete-form', event => {
+            Swal.fire({
+                title: "Kamu yakin?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Ya, hapus formulir!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Livewire.dispatch('do-delete', {
+                        code: event.detail.code
+                    })
+                }
+            });
+        })
+    </script>
 </section>
