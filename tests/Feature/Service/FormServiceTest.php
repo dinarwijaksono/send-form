@@ -40,4 +40,22 @@ class FormServiceTest extends TestCase
 
         $this->assertEquals($response->count(), 3);
     }
+
+    public function test_get_form_by_code_success()
+    {
+        $this->seed(CreateFormSeeder::class);
+
+        $form = Form::first();
+        $response = $this->formService->getFormByCode($form->code);
+
+        $this->assertInstanceOf(Form::class, $response);
+        $this->assertEquals($response->code, $form->code);
+    }
+
+    public function test_get_form_by_code_not_found()
+    {
+        $response = $this->formService->getFormByCode('nonexistent-code');
+
+        $this->assertNull($response);
+    }
 }

@@ -33,4 +33,22 @@ class FormService
 
         return $forms;
     }
+
+    public function getFormByCode(string $code): ?Form
+    {
+        $form = Form::where('code', $code)->first();
+
+        if (!$form) {
+            Log::warning('form not found', [
+                'code' => $code
+            ]);
+            return null;
+        }
+
+        Log::info('get form by code success', [
+            'code' => $code
+        ]);
+
+        return $form;
+    }
 }
