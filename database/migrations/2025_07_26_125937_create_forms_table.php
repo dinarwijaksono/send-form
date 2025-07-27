@@ -13,13 +13,14 @@ return new class extends Migration
     {
         Schema::create('forms', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
+            $table->string('code', 20);
+            $table->string('title', 100);
             $table->text('description')->nullable();
             $table->boolean('is_public')->default(false);
             $table->timestamps();
 
             $table->foreignId('user_id')->nullable();
-            // TODO : ubah menjadi cascade jika sudah tetap
+            // TODO : ubah menjadi cascade jika sudah siap
         });
     }
 
