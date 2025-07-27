@@ -4,7 +4,9 @@
 <head>
     <meta charset="utf-8" />
     <title>{{ env('APP_NAME') }}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> @vite('resources/css/app.css')
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @vite('resources/css/app.css')
+    @livewireStyles
 </head>
 
 <body>
@@ -36,6 +38,7 @@
         </div>
     </main>
 
+    @livewireScriptConfig
 </body>
 
 </html>
