@@ -2,12 +2,15 @@
 
 namespace App\Livewire\Form;
 
+use App\Http\Requests\StoreFormRequest;
 use App\Service\FormService;
 use Livewire\Component;
 
 class FormHeaderEditor extends Component
 {
     public $code;
+
+    public $form;
 
     public $title;
     public $description;
@@ -18,10 +21,37 @@ class FormHeaderEditor extends Component
     {
         $this->formService = app()->make(FormService::class);
 
-        $form = $this->formService->getFormByCode($this->code);
+        $this->form = $this->formService->getFormByCode($this->code);
+    }
 
-        $this->title = $form->title;
-        $this->description = $form->description;
+    public function mount()
+    {
+        $this->title = $this->form->title;
+        $this->description = $this->form->description;
+    }
+
+    public function getRules()
+    {
+        return (new StoreFormRequest())->rules();
+    }
+
+    public function getListeners()
+    {
+        return [
+            'do-update' => 'doUpdate',
+            'do-refresh' => 'boot',
+        ];
+    }
+
+    public function doUpdate()
+    {
+        $this->validate();
+
+        $form = $this->formService->updateForm($this->code, $this->title, $this->description);
+
+        if ($form) {
+            $this->dispatch('do-refresh');
+        }
     }
 
     public function render()

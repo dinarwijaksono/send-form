@@ -58,4 +58,26 @@ class FormServiceTest extends TestCase
 
         $this->assertNull($response);
     }
+
+    public function test_update_form_success()
+    {
+        $this->seed(CreateFormSeeder::class);
+
+        $form = Form::first();
+        $newTitle = 'Updated Title';
+        $newDescription = 'Updated Description';
+
+        $response = $this->formService->updateForm($form->code, $newTitle, $newDescription);
+
+        $this->assertInstanceOf(Form::class, $response);
+        $this->assertEquals($response->title, $newTitle);
+        $this->assertEquals($response->description, $newDescription);
+    }
+
+    public function test_update_form_not_found()
+    {
+        $response = $this->formService->updateForm('nonexistent-code', 'New Title', 'New Description');
+
+        $this->assertNull($response);
+    }
 }

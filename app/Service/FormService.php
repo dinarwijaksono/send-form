@@ -51,4 +51,27 @@ class FormService
 
         return $form;
     }
+
+    public function updateForm(string $code, string $title, $description): ?Form
+    {
+        $form = Form::where('code', $code)->first();
+
+        if (!$form) {
+            Log::warning('form not found for update', [
+                'code' => $code
+            ]);
+            return null;
+        }
+
+        $form->update([
+            'title' => $title,
+            'description' => $description
+        ]);
+
+        Log::info('form updated successfully', [
+            'code' => $code
+        ]);
+
+        return $form;
+    }
 }

@@ -27,4 +27,21 @@ class FormHeaderEditorTest extends TestCase
         Livewire::test(FormHeaderEditor::class, ['code' => $this->form->code])
             ->assertStatus(200);
     }
+
+    public function test_do_update_success()
+    {
+        $newTitle = 'Updated Form Title';
+        $newDescription = 'Updated Form Description';
+
+        Livewire::test(FormHeaderEditor::class, ['code' => $this->form->code])
+            ->set('title', $newTitle)
+            ->set('description', $newDescription)
+            ->call('doUpdate')
+            ->assertSet('title', $newTitle)
+            ->assertSet('description', $newDescription);
+
+        $this->form->refresh();
+        $this->assertEquals($newTitle, $this->form->title);
+        $this->assertEquals($newDescription, $this->form->description);
+    }
 }
