@@ -38,7 +38,7 @@
         </div>
     </main>
 
-    @livewireScriptConfig
+    @livewireScript
 </body>
 
 </html>
