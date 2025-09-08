@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Models\Form;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -48,6 +49,20 @@ class FormService
         Log::info('get form by code success', [
             'code' => $code
         ]);
+
+        return $form;
+    }
+
+    public function setFormToPublic(string $code): ?Form
+    {
+        $form = Form::where('code', $code)->first();
+
+        $form->update([
+            'is_public' => true,
+            'updated_at' => Carbon::now()
+        ]);
+
+        Log::info('form set to public sucess');
 
         return $form;
     }

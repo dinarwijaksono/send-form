@@ -59,6 +59,21 @@ class FormServiceTest extends TestCase
         $this->assertNull($response);
     }
 
+    public function test_set_form_to_public_success()
+    {
+        $this->seed(CreateFormSeeder::class);
+
+        $form = Form::first();
+        $response = $this->formService->setFormToPublic($form->code);
+
+        $this->assertInstanceOf(Form::class, $response);
+        $this->assertTrue($response->is_public);
+        $this->assertDatabaseHas('forms', [
+            'code' => $form->code,
+            'is_public' => true
+        ]);
+    }
+
     public function test_update_form_success()
     {
         $this->seed(CreateFormSeeder::class);
