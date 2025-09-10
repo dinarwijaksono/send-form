@@ -28,6 +28,18 @@ class FormHeaderActionTest extends TestCase
             ->assertStatus(200);
     }
 
+    public function test_set_form_to_public_success()
+    {
+        Livewire::test(FormHeaderAction::class, ['code' => $this->form->code])
+            ->call('doSetFormToPublic')
+            ->assertDispatched('do-refresh');
+
+        $this->assertDatabaseHas('forms', [
+            'code' => $this->form->code,
+            'is_public' => true
+        ]);
+    }
+
     public function test_can_show_confirm_delete_modal()
     {
         Livewire::test(FormHeaderAction::class, ['code' => $this->form->code])

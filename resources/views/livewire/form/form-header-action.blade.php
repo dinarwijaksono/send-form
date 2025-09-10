@@ -4,7 +4,13 @@
             <li><a href="/form/{{ $code }}" target="_blank" class="btn btn-sm btn-soft btn-success">Pratinjau</a>
             </li>
             <li><button class="btn btn-sm btn-soft btn-success">Copy link response</button></li>
-            <li><button class="btn btn-sm btn-soft btn-success">Publish</button></li>
+            @if ($form->is_public)
+                <li><button type="button" class="btn btn-sm btn-soft btn-error">Private</button></li>
+            @else
+                <li><button type="button" wire:click="doSetFormToPublic"
+                        class="btn btn-sm btn-soft btn-success">Publish</button></li>
+            @endif
+
             <li><button type="button" wire:click="doShowConfirmDelete('{{ $code }}')"
                     class="btn btn-sm btn-soft btn-error">Hapus form</button></li>
         </ul>
